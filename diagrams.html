@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opus 4.7 Is Absorbing Your Harness : Diagrams</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #141413;
+  --light: #faf9f5;
+  --mid-gray: #b0aea5;
+  --light-gray: #e8e6dc;
+  --orange: #d97757;
+  --blue: #6a9bcc;
+  --green: #788c5d;
+  --dark-soft: #2d2d2a;
+  --dark-muted: #5c5b55;
+  --dark-faint: #8a8880;
+  --orange-soft: #faf0eb;
+  --orange-mid: #ecc4b3;
+  --blue-soft: #eef4f9;
+  --blue-mid: #b8d4e8;
+  --green-soft: #f0f3ec;
+  --green-mid: #c0ccae;
+  --warm-bg: #f2f1ed;
+  --border: #e0ded6;
+  --border-soft: #eae8e2;
+  --red: #b54a3a;
+  --red-soft: #f9efed;
+  --amber: #b8923e;
+  --amber-soft: #f9f3e6;
+  --amber-mid: #dfc88e;
+  --shadow-sm: 0 1px 3px rgba(20,20,19,0.04), 0 1px 2px rgba(20,20,19,0.03);
+  --shadow-md: 0 4px 14px rgba(20,20,19,0.06), 0 1px 4px rgba(20,20,19,0.03);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  background: var(--warm-bg);
+  color: var(--dark);
+  font-weight: 300;
+  line-height: 1.55;
+  padding: 20px 0;
+}
+
+.diagram-container {
+  max-width: 780px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.card {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  padding: 40px 36px 28px;
+  position: relative;
+}
+
+.card-number {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--mid-gray);
+  letter-spacing: 0.5px;
+}
+
+.card-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  max-width: 92%;
+}
+
+.card-sub {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--dark-muted);
+  line-height: 1.5;
+  margin-bottom: 28px;
+  max-width: 94%;
+}
+
+.card-body {
+  margin-bottom: 22px;
+}
+
+.callout {
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.callout-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-mid); }
+.callout-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-mid); }
+.callout-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-mid); }
+.callout-neutral { background: var(--light); color: var(--dark-soft); border: 1px solid var(--border); }
+.callout-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-mid); }
+
+.attribution {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--mid-gray);
+  text-align: right;
+  letter-spacing: 0.3px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+.tag-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-mid); }
+.tag-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-mid); }
+.tag-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-mid); }
+.tag-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-mid); }
+.tag-red { background: var(--red-soft); color: var(--red); border: 1px solid var(--orange-mid); }
+.tag-dark { background: var(--dark); color: var(--light); border: 1px solid var(--dark); }
+.tag-gray { background: var(--warm-bg); color: var(--dark-muted); border: 1px solid var(--border); }
+
+/* Diagram 01: Seven Changes Grid */
+.changes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.change-cell {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.change-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.change-icon.ic-orange { background: var(--orange-soft); border: 1px solid var(--orange-mid); }
+.change-icon.ic-blue { background: var(--blue-soft); border: 1px solid var(--blue-mid); }
+.change-icon.ic-green { background: var(--green-soft); border: 1px solid var(--green-mid); }
+.change-icon.ic-amber { background: var(--amber-soft); border: 1px solid var(--amber-mid); }
+
+.change-text { flex: 1; }
+
+.change-label {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 3px;
+}
+
+.change-desc {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.4;
+}
+
+/* Diagram 02: Before / After comparison */
+.ba-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ba-col {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.ba-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ba-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.ba-title-old { color: var(--dark-muted); }
+.ba-title-new { color: var(--orange); }
+
+.ba-prompt {
+  background: var(--light);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.ba-behavior {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.5;
+}
+
+.ba-behavior-head {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dark-faint);
+  margin-bottom: 6px;
+}
+
+/* Diagram 03: Effort spectrum */
+.effort-track {
+  position: relative;
+  padding: 32px 0 60px;
+}
+
+.effort-line {
+  position: absolute;
+  top: 50px;
+  left: 4%;
+  right: 4%;
+  height: 3px;
+  background: linear-gradient(to right, var(--green-mid) 0%, var(--blue-mid) 40%, var(--orange-mid) 75%, var(--red) 100%);
+  border-radius: 3px;
+}
+
+.effort-tiers {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2%;
+}
+
+.effort-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.effort-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--light);
+  border: 2.5px solid var(--dark-muted);
+  position: relative;
+  z-index: 2;
+  margin-top: 42px;
+  margin-bottom: 12px;
+}
+
+.effort-dot.d-green { border-color: var(--green); }
+.effort-dot.d-blue { border-color: var(--blue); }
+.effort-dot.d-orange { border-color: var(--orange); }
+.effort-dot.d-red { border-color: var(--red); }
+.effort-dot.d-new {
+  box-shadow: 0 0 0 5px var(--orange-soft);
+}
+
+.effort-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark);
+  letter-spacing: 0.3px;
+  text-transform: lowercase;
+}
+
+.effort-badge {
+  position: absolute;
+  top: -10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-mid);
+  border-radius: 100px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.effort-caption {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  text-align: center;
+  margin-top: 2px;
+  max-width: 85px;
+  line-height: 1.35;
+}
+
+.effort-ends {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2%;
+  margin-top: 8px;
+}
+
+.effort-end {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--dark-faint);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Diagram 04: Benchmark deltas */
+.bench-rows { display: flex; flex-direction: column; gap: 14px; }
+
+.bench-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 80px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.bench-name {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.bench-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--dark-faint);
+  margin-top: 2px;
+}
+
+.bench-bar-wrap {
+  position: relative;
+  height: 22px;
+  background: var(--light);
+  border-radius: 4px;
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.bench-bar-old {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--light-gray);
+  border-right: 2px solid var(--mid-gray);
+}
+
+.bench-bar-new {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--green-soft);
+  border-right: 2px solid var(--green);
+  opacity: 0.85;
+}
+
+.bench-bar-new.regression {
+  background: var(--red-soft);
+  border-right: 2px solid var(--red);
+}
+
+.bench-delta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  text-align: right;
+}
+
+.bench-delta.neg { color: var(--red); }
+
+/* Diagram 05: Cybersecurity Regression */
+.regression-panel {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 22px 24px;
+}
+
+.regression-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.regression-icon-box {
+  width: 40px;
+  height: 40px;
+  background: var(--red-soft);
+  border: 1px solid var(--orange-mid);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.regression-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.regression-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--dark-muted);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+
+.regression-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.regression-cell {
+  text-align: center;
+  padding: 16px 12px;
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.regression-num {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.regression-num-old { color: var(--dark-muted); }
+.regression-num-new { color: var(--red); }
+
+.regression-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--dark-faint);
+}
+
+.regression-arrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  color: var(--red);
+  font-weight: 500;
+}
+
+.regression-note {
+  margin-top: 14px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* Diagram 06 : The Absorption Pattern */
+.absorption-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.abs-zone {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.abs-zone-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.abs-zone-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dark-faint);
+}
+
+.abs-zone-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.abs-item {
+  background: var(--light);
+  border: 1px solid var(--border-soft);
+  border-radius: 5px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dark-soft);
+  line-height: 1.4;
+}
+
+.abs-item.moved {
+  background: var(--orange-soft);
+  border-color: var(--orange-mid);
+  color: var(--dark);
+  font-weight: 500;
+}
+
+.abs-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+}
+
+.abs-arrow-line {
+  width: 60px;
+  height: 2px;
+  background: var(--orange);
+  position: relative;
+}
+
+.abs-arrow-line::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -5px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid var(--orange);
+}
+
+.abs-arrow-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--orange);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-top: 8px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Diagram 07 : Two Faces */
+.faces-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.face-card {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.face-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.face-icon-wrap.fi-amber { background: var(--amber-soft); border: 1px solid var(--amber-mid); }
+.face-icon-wrap.fi-blue { background: var(--blue-soft); border: 1px solid var(--blue-mid); }
+
+.face-tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+}
+
+.face-tag-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-mid); }
+.face-tag-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-mid); }
+
+.face-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.face-desc {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.face-mechanic {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--dark-soft);
+  padding: 8px 10px;
+  background: var(--light);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  line-height: 1.4;
+}
+
+.faces-unifier {
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: var(--dark);
+  color: var(--light);
+  border-radius: 6px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.faces-unifier strong { font-weight: 600; color: var(--light); }
+
+/* Diagram 08 : Capability Spectrum Reduced */
+.spectrum-wrap { padding: 8px 0 4px; }
+
+.spectrum-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 68px;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.spectrum-row.reduced {
+  background: var(--red-soft);
+  border-color: var(--orange-mid);
+}
+
+.spectrum-label {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.spectrum-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--dark-faint);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+
+.spectrum-bar-wrap {
+  height: 20px;
+  background: var(--light);
+  border-radius: 4px;
+  border: 1px solid var(--border-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.spectrum-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--green);
+  opacity: 0.7;
+}
+
+.spectrum-bar.red {
+  background: var(--red);
+  opacity: 0.65;
+}
+
+.spectrum-status {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-align: right;
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.spectrum-status.reduced-text { color: var(--red); }
+
+/* Diagram 09 : Glasswing Coalition */
+.glass-hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 8px;
+}
+
+.glass-center {
+  width: 100%;
+  max-width: 360px;
+  background: var(--dark);
+  color: var(--light);
+  border-radius: 8px;
+  padding: 18px 20px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.glass-center-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 6px;
+}
+
+.glass-center-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--light);
+  margin-bottom: 4px;
+}
+
+.glass-center-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--mid-gray);
+}
+
+.glass-partners {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.glass-partner {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 9px 6px;
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dark-soft);
+  letter-spacing: 0.2px;
+}
+
+.glass-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.glass-stat {
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-mid);
+  border-radius: 6px;
+  padding: 11px 12px;
+  text-align: center;
+}
+
+.glass-stat-num {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.glass-stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+  margin-top: 3px;
+}
+
+/* Diagram 10 : Self-Verification Loop */
+.loop-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 12px;
+}
+
+.loop-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.loop-step {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 10px 12px;
+  text-align: center;
+  position: relative;
+}
+
+.loop-step.active-verify {
+  background: var(--orange-soft);
+  border-color: var(--orange-mid);
+}
+
+.loop-step-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--dark-faint);
+  margin-bottom: 6px;
+}
+
+.loop-step-icon {
+  margin: 0 auto 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--light);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loop-step.active-verify .loop-step-icon {
+  background: var(--light);
+  border-color: var(--orange-mid);
+}
+
+.loop-step-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.loop-step-desc {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.35;
+}
+
+.loop-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 100%;
+}
+
+.loop-note-text {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.5;
+}
+
+.loop-note-text strong { color: var(--dark); font-weight: 600; }
+
+/* Diagram 11 : Same-Weights Problem */
+.sw-diagram {
+  padding: 8px 0;
+}
+
+.sw-loop {
+  position: relative;
+  padding: 20px;
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.sw-weights-box {
+  background: var(--dark);
+  color: var(--light);
+  border-radius: 6px;
+  padding: 18px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.sw-weights-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 4px;
+}
+
+.sw-weights-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--light);
+}
+
+.sw-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sw-action {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 14px 12px;
+}
+
+.sw-action-head {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+  margin-bottom: 6px;
+}
+
+.sw-action-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.sw-action-desc {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.45;
+}
+
+.sw-bias-line {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--red-soft);
+  border: 1px solid var(--orange-mid);
+  border-radius: 6px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--red);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Diagram 12 : Who Decides What Verified Means */
+.decides-diagram {
+  padding: 6px 0;
+}
+
+.decides-header {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dark-faint);
+  margin-bottom: 12px;
+}
+
+.decides-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.decides-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.decides-domain {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.decides-domain-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--dark-faint);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+
+.decides-cell {
+  padding: 8px 10px;
+  background: var(--light);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dark-soft);
+  line-height: 1.4;
+}
+
+.decides-cell-head {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--dark-faint);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.decides-row-head {
+  display: grid;
+  grid-template-columns: 180px 1fr 1fr;
+  gap: 12px;
+  padding: 0 14px 8px;
+}
+
+.decides-head-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  color: var(--dark-faint);
+  text-transform: uppercase;
+}
+
+/* Diagram 13 : Layered Verification */
+.layered-diagram {
+  padding: 10px 0;
+}
+
+.layer {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.layer-outer {
+  background: var(--green-soft);
+  border: 1.5px solid var(--green-mid);
+}
+
+.layer-middle {
+  background: var(--blue-soft);
+  border: 1.5px solid var(--blue-mid);
+  margin-left: 28px;
+  margin-right: 28px;
+}
+
+.layer-inner {
+  background: var(--orange-soft);
+  border: 1.5px solid var(--orange-mid);
+  margin-left: 56px;
+  margin-right: 56px;
+}
+
+.layer-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.layer-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.layer-num.n-green { color: var(--green); border: 1.5px solid var(--green); }
+.layer-num.n-blue { color: var(--blue); border: 1.5px solid var(--blue); }
+.layer-num.n-orange { color: var(--orange); border: 1.5px solid var(--orange); }
+
+.layer-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.layer-title.t-green { color: var(--green); }
+.layer-title.t-blue { color: var(--blue); }
+.layer-title.t-orange { color: var(--orange); }
+
+.layer-catches {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.5;
+  padding-left: 32px;
+}
+
+.layer-catches strong {
+  font-weight: 500;
+  color: var(--dark-soft);
+}
+
+/* Diagram 14 : Effort Decision Tree */
+.tree-diagram {
+  padding: 6px 0;
+}
+
+.tree-question {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-mid);
+  color: var(--blue);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 100px;
+  text-align: center;
+  max-width: 420px;
+  margin: 0 auto 6px;
+}
+
+.tree-stem {
+  width: 2px;
+  height: 16px;
+  background: var(--light-gray);
+  margin: 0 auto;
+}
+
+.tree-branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.tree-branch-tag {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.tree-answer {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 14px 12px;
+}
+
+.tree-answer-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.tree-answer-recommendation {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--orange);
+  text-align: center;
+  padding: 6px 10px;
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-mid);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.tree-answer-recommendation.rec-green {
+  color: var(--green);
+  background: var(--green-soft);
+  border-color: var(--green-mid);
+}
+
+.tree-answer-desc {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.5;
+}
+
+/* Diagram 15 : Migration Risks */
+.risks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.risk-card {
+  background: var(--warm-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.risk-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-mid);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.risk-content { flex: 1; }
+
+.risk-head {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 3px;
+}
+
+.risk-fix {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--dark-muted);
+  line-height: 1.4;
+}
+
+.risk-fix strong {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--dark-soft);
+}
+
+@media (max-width: 600px) {
+  .sw-actions { grid-template-columns: 1fr; }
+  .decides-row { grid-template-columns: 1fr; }
+  .decides-row-head { display: none; }
+  .layer-middle { margin-left: 14px; margin-right: 14px; }
+  .layer-inner { margin-left: 28px; margin-right: 28px; }
+  .tree-branches { grid-template-columns: 1fr; }
+  .risks-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     DIAGRAM 01 : The Seven Changes
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">01 / 15</div>
+    <div class="card-title">Seven Things Changed in Opus 4.7</div>
+    <div class="card-sub">The release brings upgrades, behavioral shifts, and one stealth cost increase. Here is the full list before we unpack what it means.</div>
+    <div class="card-body">
+      <div class="changes-grid">
+
+        <div class="change-cell">
+          <div class="change-icon ic-orange">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 11 12 14 20 6"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10"/>
+            </svg>
+          </div>
+          <div class="change-text">
+            <div class="change-label">Literal Instructions</div>
+            <div class="change-desc">The model now does what you said, not what you meant.</div>
+          </div>
+        </div>
+
+        <div class="change-cell">
+          <div class="change-icon ic-blue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6a9bcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="change-text">
+            <div class="change-label">Self-Verification</div>
+            <div class="change-desc">The model plans, runs, checks its own work, then reports.</div>
+          </div>
+        </div>
+
+        <div class="change-cell">
+          <div class="change-icon ic-green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#788c5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5 -5L5 21"/>
+            </svg>
+          </div>
+          <div class="change-text">
+            <div class="change-label">3x Vision Resolution</div>
+            <div class="change-desc">1.15MP to 3.75MP. Computer-use agents finally see clearly.</div>
+          </div>
+        </div>
+
+        <div class="change-cell">
+          <div class="change-icon ic-amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6m11-11h-6M7 12H1m16.24-7.24l-4.24 4.24m-6 6l-4.24 4.24m14.48 0l-4.24-4.24m-6-6L4.76 4.76"/>
+            </svg>
+          </div>
+          <div class="change-text">
+            <div class="change-label">New xhigh Effort Tier</div>
+            <div class="change-desc">Five tiers now: low, medium, high, xhigh, max.</div>
+          </div>
+        </div>
+
+        <div class="change-cell">
+          <div class="change-icon ic-blue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6a9bcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <div class="change-text">
+            <div class="change-label">Task Budgets (Beta)</div>
+            <div class="change-desc">Cap token spend per task across long-running agents.</div>
+          </div>
+        </div>
+
+        <div class="change-cell">
+          <div class="change-icon ic-orange">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="change-text">
+            <div class="change-label">Personality Shift</div>
+            <div class="change-desc">More direct, fewer tool calls, less validation-seeking.</div>
+          </div>
+        </div>
+
+        <div class="change-cell">
+          <div class="change-icon ic-amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="change-text">
+            <div class="change-label">New Tokenizer</div>
+            <div class="change-desc">Same $5 / $25 price. 1.0 to 1.35x more tokens per input.</div>
+          </div>
+        </div>
+
+        <div class="change-cell">
+          <div class="change-icon ic-green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#788c5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="change-text">
+            <div class="change-label">Reduced Cyber Skills</div>
+            <div class="change-desc">Intentionally weakened during training. First such release.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-neutral">Two of these changes look operational. They are actually architectural.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 02 : Instruction Literalism, Before / After
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">02 / 15</div>
+    <div class="card-title">When Literal Instructions Break Loose Prompts</div>
+    <div class="card-sub">The same prompt that worked on Opus 4.6 now produces a different result. Not because the model got worse. Because it finally does what you said.</div>
+    <div class="card-body">
+      <div class="ba-compare">
+
+        <div class="ba-col">
+          <div class="ba-header">
+            <span class="tag tag-gray">Opus 4.6</span>
+          </div>
+          <div class="ba-prompt">Format the output nicely. Here are three items to process: A, B, C.</div>
+          <div class="ba-behavior-head">What happens</div>
+          <div class="ba-behavior">Model reads between the lines. Infers you probably want headers, spacing, and consistent styling. Applies the formatting to all three items.</div>
+        </div>
+
+        <div class="ba-col">
+          <div class="ba-header">
+            <span class="tag tag-orange">Opus 4.7</span>
+          </div>
+          <div class="ba-prompt">Format the output nicely. Here are three items to process: A, B, C.</div>
+          <div class="ba-behavior-head">What happens</div>
+          <div class="ba-behavior">Model treats "nicely" as underspecified. Formats item A one way, item B another, leaves item C plain. It will not silently generalize the instruction.</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-orange">The fix: say "apply this formatting to every item, not just the first one."</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 03 : Effort Parameter Spectrum
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">03 / 15</div>
+    <div class="card-title">Five Effort Tiers, One New Sweet Spot</div>
+    <div class="card-sub">The effort parameter controls the tradeoff between reasoning depth and token spend. xhigh is the new default for coding and agentic work.</div>
+    <div class="card-body">
+      <div class="effort-track">
+        <div class="effort-line"></div>
+        <div class="effort-tiers">
+
+          <div class="effort-tier">
+            <div class="effort-dot d-green"></div>
+            <div class="effort-label">low</div>
+            <div class="effort-caption">Equal to Opus 4.6 medium</div>
+          </div>
+
+          <div class="effort-tier">
+            <div class="effort-dot d-green"></div>
+            <div class="effort-label">medium</div>
+            <div class="effort-caption">Implied tier between</div>
+          </div>
+
+          <div class="effort-tier">
+            <div class="effort-dot d-blue"></div>
+            <div class="effort-label">high</div>
+            <div class="effort-caption">Minimum for intelligence-sensitive work</div>
+          </div>
+
+          <div class="effort-tier">
+            <div class="effort-dot d-orange d-new"></div>
+            <div class="effort-badge">NEW</div>
+            <div class="effort-label">xhigh</div>
+            <div class="effort-caption">Claude Code default. Recommended start</div>
+          </div>
+
+          <div class="effort-tier">
+            <div class="effort-dot d-red"></div>
+            <div class="effort-label">max</div>
+            <div class="effort-caption">Highest reasoning. Slowest. Most tokens</div>
+          </div>
+
+        </div>
+        <div class="effort-ends">
+          <span class="effort-end">Fast, cheap</span>
+          <span class="effort-end">Deep, expensive</span>
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-blue">Hex reports low-effort 4.7 matches medium-effort 4.6. The floor rose.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 04 : Benchmark Deltas
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">04 / 15</div>
+    <div class="card-title">The Benchmarks, In One View</div>
+    <div class="card-sub">Gains across coding, agentic, and knowledge work. One intentional regression on cybersecurity. The delta that matters most sits at the bottom.</div>
+    <div class="card-body">
+      <div class="bench-rows">
+
+        <div class="bench-row">
+          <div>
+            <div class="bench-name">SWE-Bench Pro</div>
+            <div class="bench-sub">Agentic coding</div>
+          </div>
+          <div class="bench-bar-wrap">
+            <div class="bench-bar-old" style="width:54.3%"></div>
+            <div class="bench-bar-new" style="width:64.3%"></div>
+          </div>
+          <div class="bench-delta">+10.0</div>
+        </div>
+
+        <div class="bench-row">
+          <div>
+            <div class="bench-name">CursorBench</div>
+            <div class="bench-sub">Real coding tasks</div>
+          </div>
+          <div class="bench-bar-wrap">
+            <div class="bench-bar-old" style="width:58%"></div>
+            <div class="bench-bar-new" style="width:70%"></div>
+          </div>
+          <div class="bench-delta">+12.0</div>
+        </div>
+
+        <div class="bench-row">
+          <div>
+            <div class="bench-name">Rakuten-SWE</div>
+            <div class="bench-sub">Production tasks</div>
+          </div>
+          <div class="bench-bar-wrap">
+            <div class="bench-bar-old" style="width:25%"></div>
+            <div class="bench-bar-new" style="width:75%"></div>
+          </div>
+          <div class="bench-delta">3x</div>
+        </div>
+
+        <div class="bench-row">
+          <div>
+            <div class="bench-name">Notion Agent</div>
+            <div class="bench-sub">Multi-step workflows</div>
+          </div>
+          <div class="bench-bar-wrap">
+            <div class="bench-bar-old" style="width:60%"></div>
+            <div class="bench-bar-new" style="width:74%"></div>
+          </div>
+          <div class="bench-delta">+14.0</div>
+        </div>
+
+        <div class="bench-row">
+          <div>
+            <div class="bench-name">XBOW Visual</div>
+            <div class="bench-sub">Acuity benchmark</div>
+          </div>
+          <div class="bench-bar-wrap">
+            <div class="bench-bar-old" style="width:54.5%"></div>
+            <div class="bench-bar-new" style="width:98.5%"></div>
+          </div>
+          <div class="bench-delta">+44.0</div>
+        </div>
+
+        <div class="bench-row">
+          <div>
+            <div class="bench-name">CyberGym</div>
+            <div class="bench-sub">Vuln reproduction</div>
+          </div>
+          <div class="bench-bar-wrap">
+            <div class="bench-bar-old" style="width:73.8%"></div>
+            <div class="bench-bar-new regression" style="width:73.1%"></div>
+          </div>
+          <div class="bench-delta neg">-0.7</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-neutral">The minus sign on CyberGym is the only number that required deliberate engineering.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 05 : The Cybersecurity Regression
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">05 / 15</div>
+    <div class="card-title">A Regression by Design</div>
+    <div class="card-sub">Anthropic trained Opus 4.7 to score lower on cybersecurity than its predecessor. The number dropped 0.7 points. The decision behind it rewires how we think about AI releases.</div>
+    <div class="card-body">
+      <div class="regression-panel">
+        <div class="regression-header">
+          <div class="regression-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b54a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+              <line x1="15" y1="9" x2="9" y2="15"/>
+            </svg>
+          </div>
+          <div>
+            <div class="regression-title">CyberGym: Vulnerability Reproduction</div>
+            <div class="regression-sub">Higher is more capable at cyber-offensive tasks</div>
+          </div>
+        </div>
+
+        <div class="regression-flow">
+          <div class="regression-cell">
+            <div class="regression-num regression-num-old">73.8%</div>
+            <div class="regression-label">Opus 4.6</div>
+          </div>
+          <div class="regression-arrow">&rarr;</div>
+          <div class="regression-cell">
+            <div class="regression-num regression-num-new">73.1%</div>
+            <div class="regression-label">Opus 4.7</div>
+          </div>
+        </div>
+
+        <div class="regression-note">The company states it "experimented with efforts to differentially reduce" cyber capabilities during training. This is the fingerprint of that experiment.</div>
+      </div>
+    </div>
+    <div class="callout callout-amber">Differential capability reduction: the quiet architectural shift of this release.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 06 : The Absorption Pattern
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">06 / 15</div>
+    <div class="card-title">Responsibilities Moving From Runtime to Training</div>
+    <div class="card-sub">Opus 4.7 introduces two shifts at once. Both migrate decisions from the place where builders control them into the place where the model company controls them.</div>
+    <div class="card-body">
+      <div class="absorption-diagram">
+
+        <div class="abs-zone">
+          <div class="abs-zone-head">
+            <span class="tag tag-blue">RUNTIME</span>
+          </div>
+          <div class="abs-zone-title">What builders control</div>
+          <div class="abs-item">Prompt scaffolding</div>
+          <div class="abs-item moved">Output verification</div>
+          <div class="abs-item">Tool permissions</div>
+          <div class="abs-item moved">Capability filters</div>
+          <div class="abs-item">Retry loops</div>
+        </div>
+
+        <div class="abs-arrow">
+          <div class="abs-arrow-line"></div>
+          <div class="abs-arrow-label">moving<br/>inward</div>
+        </div>
+
+        <div class="abs-zone">
+          <div class="abs-zone-head">
+            <span class="tag tag-orange">TRAINING</span>
+          </div>
+          <div class="abs-zone-title">What the model company controls</div>
+          <div class="abs-item">Base reasoning</div>
+          <div class="abs-item">Tone and behavior</div>
+          <div class="abs-item moved">Self-verification logic</div>
+          <div class="abs-item">Instruction interpretation</div>
+          <div class="abs-item moved">Capability boundaries</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-orange">Highlighted rows are the ones that just moved.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 07 : Two Faces of the Same Shift
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">07 / 15</div>
+    <div class="card-title">Two Faces of One Shift</div>
+    <div class="card-sub">Differential capability reduction and self-verification look like separate features. They are the same architectural decision wearing two different outfits.</div>
+    <div class="card-body">
+      <div class="faces-grid">
+
+        <div class="face-card">
+          <div class="face-icon-wrap fi-amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <span class="face-tag face-tag-amber">Face One</span>
+          <div class="face-title">Differential Capability Reduction</div>
+          <div class="face-desc">Anthropic decided what the model cannot do. Cybersecurity skills deliberately weakened during training.</div>
+          <div class="face-mechanic">SUBTRACTS capability<br/>Authority: Anthropic</div>
+        </div>
+
+        <div class="face-card">
+          <div class="face-icon-wrap fi-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6a9bcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="face-tag face-tag-blue">Face Two</span>
+          <div class="face-title">Self-Verification Logic</div>
+          <div class="face-desc">Anthropic decided what the model should check. Verification behavior baked into weights.</div>
+          <div class="face-mechanic">ADDS judgment<br/>Authority: Anthropic</div>
+        </div>
+
+      </div>
+      <div class="faces-unifier">The same pattern: <strong>behavioral decisions move from runtime (where builders control them) into training (where the model company controls them).</strong></div>
+    </div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 08 : Capability Spectrum Selectively Reduced
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">08 / 15</div>
+    <div class="card-title">Capabilities Preserved, One Suppressed</div>
+    <div class="card-sub">Differential reduction is a scalpel, not a hammer. General intelligence stays intact. One specific skill gets degraded while the rest of the model lifts.</div>
+    <div class="card-body">
+      <div class="spectrum-wrap">
+
+        <div class="spectrum-row">
+          <div>
+            <div class="spectrum-label">Coding</div>
+            <div class="spectrum-sub">SWE-Bench Pro</div>
+          </div>
+          <div class="spectrum-bar-wrap">
+            <div class="spectrum-bar" style="width:90%"></div>
+          </div>
+          <div class="spectrum-status">Lifted</div>
+        </div>
+
+        <div class="spectrum-row">
+          <div>
+            <div class="spectrum-label">Vision</div>
+            <div class="spectrum-sub">XBOW acuity</div>
+          </div>
+          <div class="spectrum-bar-wrap">
+            <div class="spectrum-bar" style="width:96%"></div>
+          </div>
+          <div class="spectrum-status">Lifted</div>
+        </div>
+
+        <div class="spectrum-row">
+          <div>
+            <div class="spectrum-label">Knowledge Work</div>
+            <div class="spectrum-sub">GDPval-AA</div>
+          </div>
+          <div class="spectrum-bar-wrap">
+            <div class="spectrum-bar" style="width:85%"></div>
+          </div>
+          <div class="spectrum-status">Lifted</div>
+        </div>
+
+        <div class="spectrum-row">
+          <div>
+            <div class="spectrum-label">Instruction Following</div>
+            <div class="spectrum-sub">Internal evals</div>
+          </div>
+          <div class="spectrum-bar-wrap">
+            <div class="spectrum-bar" style="width:82%"></div>
+          </div>
+          <div class="spectrum-status">Lifted</div>
+        </div>
+
+        <div class="spectrum-row reduced">
+          <div>
+            <div class="spectrum-label">Cyber Offense</div>
+            <div class="spectrum-sub">CyberGym</div>
+          </div>
+          <div class="spectrum-bar-wrap">
+            <div class="spectrum-bar red" style="width:73%"></div>
+          </div>
+          <div class="spectrum-status reduced-text">Suppressed</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-amber">The training signal can be tuned per capability. That is the real news.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 09 : Glasswing Coalition
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">09 / 15</div>
+    <div class="card-title">The Coalition Around a Model Too Dangerous to Release</div>
+    <div class="card-sub">Project Glasswing pairs Claude Mythos Preview with twelve launch partners and forty more infrastructure organizations. Opus 4.7 is the weaker sibling that ships in the open.</div>
+    <div class="card-body">
+      <div class="glass-hub">
+
+        <div class="glass-center">
+          <div class="glass-center-label">Gated Research Preview</div>
+          <div class="glass-center-title">Claude Mythos Preview</div>
+          <div class="glass-center-sub">$25 / $125 per million tokens</div>
+        </div>
+
+        <div class="glass-partners">
+          <div class="glass-partner">AWS</div>
+          <div class="glass-partner">Apple</div>
+          <div class="glass-partner">Google</div>
+          <div class="glass-partner">Microsoft</div>
+          <div class="glass-partner">Broadcom</div>
+          <div class="glass-partner">Cisco</div>
+          <div class="glass-partner">CrowdStrike</div>
+          <div class="glass-partner">JPMorgan</div>
+          <div class="glass-partner">Nvidia</div>
+          <div class="glass-partner">Palo Alto</div>
+          <div class="glass-partner">Linux Fdn</div>
+          <div class="glass-partner">+40 more</div>
+        </div>
+
+        <div class="glass-stats">
+          <div class="glass-stat">
+            <div class="glass-stat-num">$100M</div>
+            <div class="glass-stat-label">Usage credits</div>
+          </div>
+          <div class="glass-stat">
+            <div class="glass-stat-num">Thousands</div>
+            <div class="glass-stat-label">Zero-days found</div>
+          </div>
+          <div class="glass-stat">
+            <div class="glass-stat-num">0</div>
+            <div class="glass-stat-label">Public access</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-blue">Opus 4.7 carries the safeguards that might eventually make Mythos-class release possible.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 10 : The Self-Verification Loop
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">10 / 15</div>
+    <div class="card-title">Plan, Execute, Verify, Report</div>
+    <div class="card-sub">Opus 4.7 inserts a verification step inside its own reasoning loop. The check that used to require external code now lives inside the model.</div>
+    <div class="card-body">
+      <div class="loop-diagram">
+
+        <div class="loop-steps">
+
+          <div class="loop-step">
+            <div class="loop-step-num">STEP 01</div>
+            <div class="loop-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c5b55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="13" x2="15" y2="13"/>
+                <line x1="9" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <div class="loop-step-title">Plan</div>
+            <div class="loop-step-desc">Draft approach, break into subtasks</div>
+          </div>
+
+          <div class="loop-step">
+            <div class="loop-step-num">STEP 02</div>
+            <div class="loop-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c5b55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+            </div>
+            <div class="loop-step-title">Execute</div>
+            <div class="loop-step-desc">Run tools, generate outputs</div>
+          </div>
+
+          <div class="loop-step active-verify">
+            <div class="loop-step-num" style="color: #d97757;">STEP 03 (NEW)</div>
+            <div class="loop-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="loop-step-title">Verify</div>
+            <div class="loop-step-desc">Check own output, catch errors</div>
+          </div>
+
+          <div class="loop-step">
+            <div class="loop-step-num">STEP 04</div>
+            <div class="loop-step-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c5b55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div class="loop-step-title">Report</div>
+            <div class="loop-step-desc">Return to caller with findings</div>
+          </div>
+
+        </div>
+
+        <div class="loop-note">
+          <div class="loop-note-text"><strong>Vercel observation:</strong> "Does proofs on systems code before starting work, which is new behavior we haven't seen from earlier Claude models." <strong>Hex observation:</strong> "Correctly reports when data is missing instead of providing plausible-but-incorrect fallbacks."</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-orange">Step 3 is where the harness absorption happens.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 11 : Same-Weights Problem
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">11 / 15</div>
+    <div class="card-title">The Same-Weights Problem</div>
+    <div class="card-sub">When a model verifies its own output, both the generating step and the checking step draw from the same parameters. The verifier inherits the generator's blind spots.</div>
+    <div class="card-body">
+      <div class="sw-loop">
+
+        <div class="sw-weights-box">
+          <div class="sw-weights-label">Single Set of Model Weights</div>
+          <div class="sw-weights-title">Opus 4.7 Parameters</div>
+        </div>
+
+        <div class="sw-actions">
+          <div class="sw-action">
+            <div class="sw-action-head">Generate</div>
+            <div class="sw-action-title">Produces output</div>
+            <div class="sw-action-desc">Draws from the same probability distribution. Systematic biases baked in.</div>
+          </div>
+          <div class="sw-action">
+            <div class="sw-action-head">Verify</div>
+            <div class="sw-action-title">Checks output</div>
+            <div class="sw-action-desc">Draws from the same probability distribution. Systematic biases baked in.</div>
+          </div>
+        </div>
+
+        <div class="sw-bias-line">If the model is systematically wrong about X, its self-check on X will also be systematically wrong.</div>
+
+      </div>
+    </div>
+    <div class="callout callout-neutral">Self-verification catches what the model can notice. Not what it is biased to miss.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 12 : Who Decides What Verified Means
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">12 / 15</div>
+    <div class="card-title">What Counts as Verified Depends on the Domain</div>
+    <div class="card-sub">Verification is not a generic operation. Different domains have different standards. A single model cannot encode them all.</div>
+    <div class="card-body">
+      <div class="decides-diagram">
+
+        <div class="decides-row-head">
+          <div></div>
+          <div class="decides-head-label">What the model checks</div>
+          <div class="decides-head-label">What the domain actually requires</div>
+        </div>
+
+        <div class="decides-rows">
+
+          <div class="decides-row">
+            <div>
+              <div class="decides-domain">Medical Dosage</div>
+              <div class="decides-domain-sub">Clinical decision support</div>
+            </div>
+            <div class="decides-cell">
+              <div class="decides-cell-head">Model check</div>
+              Plausible range, arithmetic consistency
+            </div>
+            <div class="decides-cell">
+              <div class="decides-cell-head">Real requirement</div>
+              Patient weight, kidney function, drug interactions, allergies
+            </div>
+          </div>
+
+          <div class="decides-row">
+            <div>
+              <div class="decides-domain">Legal Clause</div>
+              <div class="decides-domain-sub">Contract review</div>
+            </div>
+            <div class="decides-cell">
+              <div class="decides-cell-head">Model check</div>
+              Plausible structure, internal coherence
+            </div>
+            <div class="decides-cell">
+              <div class="decides-cell-head">Real requirement</div>
+              Jurisdiction precedent, firm policy, client risk tolerance
+            </div>
+          </div>
+
+          <div class="decides-row">
+            <div>
+              <div class="decides-domain">Financial Calc</div>
+              <div class="decides-domain-sub">Risk model output</div>
+            </div>
+            <div class="decides-cell">
+              <div class="decides-cell-head">Model check</div>
+              Formula plausibility, numerical sanity
+            </div>
+            <div class="decides-cell">
+              <div class="decides-cell-head">Real requirement</div>
+              Regulatory alignment, institution-specific thresholds
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-blue">Generic verification cannot substitute for domain-specific judgment.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 13 : Layered Verification Architecture
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">13 / 15</div>
+    <div class="card-title">Three Rings of Verification</div>
+    <div class="card-sub">The defensible position: keep the model's self-check as the inner ring, wrap it with your domain-specific verification, close it off with business logic validation.</div>
+    <div class="card-body">
+      <div class="layered-diagram">
+
+        <div class="layer layer-outer">
+          <div class="layer-header">
+            <div class="layer-num n-green">3</div>
+            <div class="layer-title t-green">Business Logic Validation</div>
+          </div>
+          <div class="layer-catches">Your outermost ring. <strong>Catches:</strong> policy violations, compliance gaps, domain rules, institution-specific thresholds.</div>
+        </div>
+
+        <div class="layer layer-middle">
+          <div class="layer-header">
+            <div class="layer-num n-blue">2</div>
+            <div class="layer-title t-blue">Harness Verification</div>
+          </div>
+          <div class="layer-catches">Your middle ring. <strong>Catches:</strong> systematic model biases, domain-specific correctness, output schema violations.</div>
+        </div>
+
+        <div class="layer layer-inner">
+          <div class="layer-header">
+            <div class="layer-num n-orange">1</div>
+            <div class="layer-title t-orange">Model Self-Verification</div>
+          </div>
+          <div class="layer-catches">The model's built-in check. <strong>Catches:</strong> obvious errors, missing data, arithmetic slips, coherence problems.</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-green">Each ring catches what the ring inside it misses.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 14 : Effort Decision Tree
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">14 / 15</div>
+    <div class="card-title">Picking the Right Effort Tier</div>
+    <div class="card-sub">A simple decision for the most common cases. The cheapest tier is not always the right answer, and the most expensive tier is rarely necessary.</div>
+    <div class="card-body">
+      <div class="tree-diagram">
+
+        <div class="tree-question">Is this coding or agentic work?</div>
+        <div class="tree-stem"></div>
+
+        <div class="tree-branches">
+
+          <div>
+            <div class="tree-branch-tag">
+              <span class="tag tag-blue">YES</span>
+            </div>
+            <div class="tree-answer">
+              <div class="tree-answer-title">Start here</div>
+              <div class="tree-answer-recommendation">effort = xhigh</div>
+              <div class="tree-answer-desc">Claude Code's default. Balances depth with cost. Move to max only if verification fails.</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="tree-branch-tag">
+              <span class="tag tag-gray">NO</span>
+            </div>
+            <div class="tree-answer">
+              <div class="tree-answer-title">Classification, extraction, routing</div>
+              <div class="tree-answer-recommendation rec-green">effort = high</div>
+              <div class="tree-answer-desc">Minimum for intelligence-sensitive work. Enough reasoning for structured tasks without excess token spend.</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-neutral">Low effort saves tokens. It also disables the self-verification behavior you paid for.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIAGRAM 15 : Migration Risks Summary
+     ============================================================ -->
+<div class="diagram-container">
+  <div class="card">
+    <div class="card-number">15 / 15</div>
+    <div class="card-title">Five Migration Risks and Their Fixes</div>
+    <div class="card-sub">The prompts and harnesses that worked for Opus 4.6 will not all carry cleanly. Here is what breaks and what to do about it.</div>
+    <div class="card-body">
+      <div class="risks-grid">
+
+        <div class="risk-card">
+          <div class="risk-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="14 2 18 6 7 17 3 17 3 13 14 2"/>
+              <line x1="3" y1="22" x2="21" y2="22"/>
+            </svg>
+          </div>
+          <div class="risk-content">
+            <div class="risk-head">Loose prompts break</div>
+            <div class="risk-fix"><strong>FIX:</strong> state scope explicitly. "Apply this to every item, not just the first."</div>
+          </div>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="risk-content">
+            <div class="risk-head">Warmer tone lost</div>
+            <div class="risk-fix"><strong>FIX:</strong> re-tune system prompts for client-facing chat. Specify emoji and validation style.</div>
+          </div>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div class="risk-content">
+            <div class="risk-head">Fewer tool calls</div>
+            <div class="risk-fix"><strong>FIX:</strong> do not read tool silence as stalling. The model is reasoning instead of calling.</div>
+          </div>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="risk-content">
+            <div class="risk-head">Tokenizer cost creep</div>
+            <div class="risk-fix"><strong>FIX:</strong> budget for 15 to 35 percent more tokens on equivalent input. Use task budgets.</div>
+          </div>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div class="risk-content">
+            <div class="risk-head">Prefill still blocked</div>
+            <div class="risk-fix"><strong>FIX:</strong> use structured outputs or output_config.format, not assistant prefill.</div>
+          </div>
+        </div>
+
+        <div class="risk-card">
+          <div class="risk-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8923e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="risk-content">
+            <div class="risk-head">Longer runs, same timeouts</div>
+            <div class="risk-fix"><strong>FIX:</strong> raise max output tokens. Start at 64k, tune from real traffic.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="callout callout-amber">Phased rollout beats wholesale migration. Run both models in parallel first.</div>
+    <div class="attribution">Created by Han HELOIR YAN</div>
+  </div>
+</div>
+
+</body>
+</html>
